@@ -78,7 +78,7 @@
     root.adoptedStyleSheets = [sheet];
     box = el('div', 'box');
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Merriam-Webster 释义');
+    box.setAttribute('aria-label', 'Merriam-Webster definition');
     root.append(box);
     document.documentElement.append(host);
   }
@@ -106,10 +106,10 @@
     const node = button('speak', null, async () => {
       const result = await send({ action: 'play', audio }).catch(() => null);
       node.classList.toggle('failed', !result?.ok);
-      node.title = result?.ok ? '播放发音' : '播放失败，点击重试';
+      node.title = result?.ok ? 'Play pronunciation' : 'Playback failed. Click to retry.';
     });
-    node.title = '播放发音';
-    node.setAttribute('aria-label', '播放发音');
+    node.title = 'Play pronunciation';
+    node.setAttribute('aria-label', 'Play pronunciation');
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
     for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: 18, height: 18 })) {
@@ -141,7 +141,7 @@
 
   function footer(query) {
     const foot = el('div', 'foot');
-    const link = el('a', null, '查看完整词条');
+    const link = el('a', null, 'View full entry');
     link.href = `https://www.merriam-webster.com/dictionary/${encodeURIComponent(query)}`;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -156,11 +156,11 @@
   }
 
   const MESSAGES = {
-    'missing-key': '请先设置 Merriam-Webster API key。',
-    'invalid-key': 'API key 无效，或没有开通 Collegiate 词典。',
-    'network-error': '网络连接失败，请稍后重试。',
-    error: '查询失败，请稍后重试。',
-    stale: '插件已更新，请刷新页面后再查词。',
+    'missing-key': 'Add your Merriam-Webster API key to get started.',
+    'invalid-key': 'This API key is invalid or is not for the Collegiate Dictionary.',
+    'network-error': 'Could not connect. Check your network and try again.',
+    error: 'Lookup failed. Try again later.',
+    stale: 'The extension was updated. Refresh this page to look up words.',
   };
 
   function render(query, result) {
@@ -168,7 +168,7 @@
     if (result.type === 'entries') {
       body.append(...result.entries.map(renderEntry));
     } else if (result.type === 'suggestions' || result.type === 'not-found') {
-      body.append(el('p', null, `未找到 “${query}”`));
+      body.append(el('p', null, `No entry found for “${query}”`));
       if (result.words) {
         const chips = el('div', 'chips');
         chips.append(...result.words.map((w) => button(null, w, () => search(w))));
@@ -178,7 +178,7 @@
       body.append(el('p', null, MESSAGES[result.type] ?? MESSAGES.error));
       if (result.type.endsWith('-key')) {
         const chips = el('div', 'chips');
-        chips.append(button(null, '打开设置', () => send({ action: 'options' }).catch(() => {})));
+        chips.append(button(null, 'Open settings', () => send({ action: 'options' }).catch(() => {})));
         body.append(chips);
       }
     }
@@ -191,7 +191,7 @@
     open();
     const id = requestId;
     const body = el('div', 'body');
-    body.append(el('p', 'pron', '查询中…'));
+    body.append(el('p', 'pron', 'Looking up…'));
     box.append(body);
     place();
     const result = await send({ action: 'define', text: query }).catch(() => ({ type: 'stale' }));

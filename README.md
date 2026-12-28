@@ -4,8 +4,6 @@
 
 A Chrome extension that looks up English words as you read. Double-click a word to see its definition from *Merriam-Webster's Collegiate® Dictionary* in a popup, and click the speaker to hear it pronounced.
 
-The extension's interface is in Chinese; definitions are in English.
-
 This is an unofficial personal project, not affiliated with or endorsed by Merriam-Webster.
 
 ## Features
@@ -23,7 +21,7 @@ Requires Chrome 116 or later and a free API key.
 1. Register at [dictionaryapi.com](https://dictionaryapi.com/register/index) and request a key for the **Collegiate Dictionary**.
 2. Download or clone this repository.
 3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select the repository folder.
-4. On the settings page that opens, paste your key and click **验证并保存** (Verify and save).
+4. On the settings page that opens, paste your key and click **Verify and save**.
 5. Refresh any tabs that were already open.
 
 To change the key later, click the extension's toolbar icon.
@@ -63,3 +61,7 @@ npm test
 ## Credits
 
 Dictionary content and audio come from the [Merriam-Webster Dictionary API](https://dictionaryapi.com/). The Merriam-Webster name and logo belong to Merriam-Webster Inc.
+
+## License
+
+The code is released under the [MIT License](LICENSE). It does not cover the Merriam-Webster logo files in `icons/` or any content returned by the API.

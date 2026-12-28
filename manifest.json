@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "划词查词 (Merriam-Webster API)",
+  "name": "Word Lookup (Merriam-Webster API)",
   "version": "1.0.0",
-  "description": "双击或划选英文单词，直接显示 Merriam-Webster 释义和发音。",
+  "description": "Double-click or select an English word to see its Merriam-Webster definition and hear it pronounced.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "offscreen"],
   "host_permissions": ["https://www.dictionaryapi.com/*"],
@@ -21,7 +21,7 @@
     }
   ],
   "options_ui": { "page": "options.html", "open_in_tab": true },
-  "action": { "default_title": "划词查词设置" },
+  "action": { "default_title": "Word Lookup settings" },
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
