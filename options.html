@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>划词查词设置</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { max-width: 520px; margin: 48px auto; padding: 0 20px; font: 15px/1.6 system-ui, sans-serif; }
+      label { display: block; margin: 24px 0 6px; font-weight: 600; }
+      .row { display: flex; gap: 8px; }
+      input { flex: 1; min-width: 0; padding: 8px; font: inherit; }
+      button { padding: 8px 16px; font: inherit; }
+    </style>
+  </head>
+  <body>
+    <h1>划词查词设置</h1>
+    <ol>
+      <li>
+        到 <a href="https://dictionaryapi.com/register/index" target="_blank" rel="noopener">dictionaryapi.com</a>
+        免费注册，申请时选择 <strong>Collegiate Dictionary</strong>。
+      </li>
+      <li>把得到的 API key 粘贴到下面并保存。</li>
+      <li>刷新已打开的网页，双击任意英文单词。</li>
+    </ol>
+    <form>
+      <label for="key">API key</label>
+      <div class="row">
+        <input id="key" type="password" autocomplete="off" spellcheck="false" required />
+        <button>验证并保存</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
